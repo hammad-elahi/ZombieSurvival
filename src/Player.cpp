@@ -2,7 +2,8 @@
 
 Player::Player() : Character(100.f, 200.F)
 {
-    shape.setRadius(50);
+    shape.setRadius(35);
+    shape.setOrigin(35, 35);
     shape.setFillColor(sf::Color::Green);
     shape.setPosition(375, 275);
 }
@@ -25,4 +26,9 @@ void Player::update(float dt)
 void Player::draw(sf::RenderWindow &window)
 {
     window.draw(shape);
+}
+
+sf::Vector2f Player::getPosition() const
+{
+    return shape.getPosition();
 }

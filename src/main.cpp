@@ -23,7 +23,8 @@ int main()
         }
 
         player.update(dt);
-
+        zombie.setTarget(player.getPosition());
+        zombie.update(dt);
         window.clear(sf::Color::Black);
         player.draw(window);
         zombie.draw(window);
