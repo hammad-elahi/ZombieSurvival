@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
+#include "Zombie.h"
 
 int main()
 {
@@ -7,6 +8,7 @@ int main()
     window.setFramerateLimit(60);
 
     Player player;
+    Zombie zombie(sf::Vector2f(100, 100));
     sf::Clock clock;
 
     while (window.isOpen())
@@ -24,6 +26,7 @@ int main()
 
         window.clear(sf::Color::Black);
         player.draw(window);
+        zombie.draw(window);
         window.display();
     }
     return 0;
