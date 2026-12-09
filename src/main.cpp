@@ -1,19 +1,18 @@
 #include <SFML/Graphics.hpp>
-using namespace sf;
+#include "Player.h"
+
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(800, 600), "Zombie Survival");
     window.setFramerateLimit(60);
 
-    sf::CircleShape circle(50);
-    circle.setFillColor(sf::Color::Green);
-    circle.setPosition(375, 275);
-
+    Player player;
     sf::Clock clock;
-    float speed = 200.f;
+
     while (window.isOpen())
     {
         float dt = clock.restart().asSeconds();
+
         sf::Event event;
         while (window.pollEvent(event))
         {
@@ -21,20 +20,10 @@ int main()
                 window.close();
         }
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
-            circle.move(speed * dt, 0);
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
-            circle.move(-speed * dt, 0);
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
-            circle.move(0, -speed * dt);
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
-            circle.move(0, speed * dt);
+        player.update(dt);
 
         window.clear(sf::Color::Black);
-        window.draw(circle);
+        player.draw(window);
         window.display();
     }
     return 0;
