@@ -1,11 +1,10 @@
 #include "Player.h"
 
-Player::Player()
+Player::Player() : Character(100.f, 200.F)
 {
     shape.setRadius(50);
     shape.setFillColor(sf::Color::Green);
     shape.setPosition(375, 275);
-    speed = 200.f;
 }
 
 void Player::update(float dt)

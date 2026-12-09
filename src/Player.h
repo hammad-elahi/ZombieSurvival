@@ -1,14 +1,14 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <Character.h>
 
-class Player
+class Player : public Character
 {
 private:
     sf::CircleShape shape;
-    float speed;
 
 public:
     Player();
-    void update(float dt);
-    void draw(sf::RenderWindow &window);
+    void update(float dt) override;
+    void draw(sf::RenderWindow &window) override;
 };

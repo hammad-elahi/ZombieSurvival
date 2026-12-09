@@ -12,5 +12,5 @@ FetchContent_Declare(SFML
 set(BUILD_SHARED_LIBS OFF)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(ZombieSurvival src/main.cpp src/Player.cpp)
+add_executable(ZombieSurvival src/main.cpp src/Player.cpp/Character.cpp)
 target_link_libraries(ZombieSurvival PRIVATE sfml-graphics sfml-window sfml-system)
