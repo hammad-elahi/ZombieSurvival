@@ -4,7 +4,7 @@
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Zombie Survival");
+    sf::RenderWindow window(sf::VideoMode(1280, 720), "Zombie Survival");
     window.setFramerateLimit(60);
 
     Player player;
@@ -25,6 +25,7 @@ int main()
         player.update(dt);
         zombie.setTarget(player.getPosition());
         zombie.update(dt);
+        zombie.attack(player, dt);
         window.clear(sf::Color::Black);
         player.draw(window);
         zombie.draw(window);

@@ -2,7 +2,7 @@
 #include <cmath>
 
 Zombie::Zombie(sf::Vector2f position)
-    : Character(50.f, 60.f), damage(10.f)
+    : Character(50.f, 60.f), damage(10.f), attackTimer(0.f), touching(false)
 {
     shape.setRadius(20);
     shape.setOrigin(20, 20);
@@ -15,11 +15,29 @@ void Zombie::setTarget(sf::Vector2f position)
     target = position;
 }
 
+void Zombie::attack(Character &victim, float dt)
+{
+    if (!touching)
+    {
+        attackTimer = 0.f;
+        return;
+    }
+
+    attackTimer += dt;
+    if (attackTimer >= 1.f)
+    {
+        victim.takeDamage(damage);
+        attackTimer = 0.f;
+    }
+}
+
 void Zombie::update(float dt)
 {
     sf::Vector2f pos = shape.getPosition();
     sf::Vector2f direction = target - pos;
     float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+
+    touching = (length <= 55);
 
     if (length > 55)
     {
