@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
 #include "Zombie.h"
+#include "HUD.h"
 
 int main()
 {
@@ -9,6 +10,7 @@ int main()
 
     Player player;
     Zombie zombie(sf::Vector2f(100, 100));
+    HUD hud;
     sf::Clock clock;
 
     while (window.isOpen())
@@ -26,9 +28,11 @@ int main()
         zombie.setTarget(player.getPosition());
         zombie.update(dt);
         zombie.attack(player, dt);
+        hud.update(player.getHealth());
         window.clear(sf::Color::Black);
         player.draw(window);
         zombie.draw(window);
+        hud.draw(window);
         window.display();
     }
     return 0;
