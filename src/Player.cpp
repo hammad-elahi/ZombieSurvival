@@ -8,6 +8,11 @@ Player::Player() : Character(100.f, 200.F)
     shape.setPosition(375, 275);
 }
 
+bool Player::wantsToShoot() const
+{
+    return sf::Mouse::isButtonPressed(sf::Mouse::Left);
+}
+
 void Player::update(float dt)
 {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))

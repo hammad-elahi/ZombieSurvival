@@ -1,8 +1,10 @@
 #include <SFML/Graphics.hpp>
+#include <math.h>
+#include <vector>
 #include "Player.h"
 #include "Zombie.h"
 #include "HUD.h"
-#include <math.h>
+#include "Bullet.h"
 
 int main()
 {
@@ -13,6 +15,9 @@ int main()
     Zombie zombie(sf::Vector2f(100, 100));
     HUD hud;
     sf::Clock clock;
+    std::vector<Bullet> bullets;
+    float fireDelay = 0.6f;
+    float fireTimer = 0.f;
 
     while (window.isOpen())
     {
@@ -35,19 +40,37 @@ int main()
 
         hud.update(player.getHealth());
 
-        window.clear(sf::Color::Black);
-
         sf::Vector2f direction = mousePos - player.getPosition();
         float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
         direction /= length;
         sf::Vertex laser[] = {
             sf::Vertex(player.getPosition(), sf::Color::Red),
             sf::Vertex(player.getPosition() + direction * 600.f, sf::Color::Red)};
-        window.draw(laser, 2, sf::Lines);
+
+        fireTimer -= dt;
+        if (player.wantsToShoot() && fireTimer <= 0.f)
+        {
+            bullets.push_back(Bullet(player.getPosition(), direction));
+            fireTimer = fireDelay;
+        }
+
+        for (int i = 0; i < bullets.size(); i++)
+        {
+            bullets[i].update(dt);
+        }
+
+        window.clear(sf::Color::Black);
 
         player.draw(window);
         zombie.draw(window);
         hud.draw(window);
+        window.draw(laser, 2, sf::Lines);
+
+        for (int i = 0; i < bullets.size(); i++)
+        {
+            bullets[i].draw(window);
+        }
+
         window.display();
     }
     return 0;

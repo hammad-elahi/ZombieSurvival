@@ -9,6 +9,7 @@ private:
 
 public:
     Player();
+    bool wantsToShoot() const;
     void update(float dt) override;
     void draw(sf::RenderWindow &window) override;
     sf::Vector2f getPosition() const;
