@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "Zombie.h"
 #include "HUD.h"
+#include <math.h>
 
 int main()
 {
@@ -25,11 +26,25 @@ int main()
         }
 
         player.update(dt);
+
+        sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
         zombie.setTarget(player.getPosition());
         zombie.update(dt);
         zombie.attack(player, dt);
+
         hud.update(player.getHealth());
+
         window.clear(sf::Color::Black);
+
+        sf::Vector2f direction = mousePos - player.getPosition();
+        float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+        direction /= length;
+        sf::Vertex laser[] = {
+            sf::Vertex(player.getPosition(), sf::Color::Red),
+            sf::Vertex(player.getPosition() + direction * 600.f, sf::Color::Red)};
+        window.draw(laser, 2, sf::Lines);
+
         player.draw(window);
         zombie.draw(window);
         hud.draw(window);

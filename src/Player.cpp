@@ -21,6 +21,22 @@ void Player::update(float dt)
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
         shape.move(0, speed * dt);
+
+    sf::Vector2f p = shape.getPosition();
+
+    if (p.x < 35)
+        p.x = 35;
+
+    if (p.x > 1280 - 35)
+        p.x = 1280 - 35;
+
+    if (p.y < 35)
+        p.y = 35;
+
+    if (p.y > 720 - 35)
+        p.y = 720 - 35;
+
+    shape.setPosition(p);
 }
 
 void Player::draw(sf::RenderWindow &window)
