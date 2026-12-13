@@ -2,7 +2,7 @@
 #include <cmath>
 
 Zombie::Zombie(sf::Vector2f position)
-    : Character(50.f, 60.f), damage(10.f), attackTimer(0.f), touching(false)
+    : Character(150.f, 60.f), damage(10.f), attackTimer(0.f), touching(false)
 {
     shape.setRadius(20);
     shape.setOrigin(20, 20);
@@ -49,4 +49,9 @@ void Zombie::update(float dt)
 void Zombie::draw(sf::RenderWindow &window)
 {
     window.draw(shape);
+}
+
+sf::Vector2f Zombie::getPosition() const
+{
+    return shape.getPosition();
 }

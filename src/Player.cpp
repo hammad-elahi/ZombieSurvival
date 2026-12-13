@@ -1,11 +1,11 @@
 #include "Player.h"
 
-Player::Player() : Character(100.f, 200.F)
+Player::Player() : Character(100.f, 200.f)
 {
     shape.setRadius(35);
     shape.setOrigin(35, 35);
     shape.setFillColor(sf::Color::Green);
-    shape.setPosition(375, 275);
+    shape.setPosition(640, 360);
 }
 
 bool Player::wantsToShoot() const

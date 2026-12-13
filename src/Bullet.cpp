@@ -18,3 +18,8 @@ void Bullet::draw(sf::RenderWindow &window)
 {
     window.draw(shape);
 }
+
+sf::Vector2f Bullet::getPosition() const
+{
+    return shape.getPosition();
+}

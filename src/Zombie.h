@@ -16,4 +16,5 @@ public:
     void attack(Character &victim, float dt);
     void update(float dt) override;
     void draw(sf::RenderWindow &window) override;
+    sf::Vector2f getPosition() const;
 };
