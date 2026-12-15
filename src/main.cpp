@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <math.h>
 #include <vector>
+#include <memory>
 #include "Player.h"
 #include "Zombie.h"
 #include "HUD.h"
@@ -13,10 +14,11 @@ int main()
     window.setFramerateLimit(60);
 
     Player player;
-    Zombie zombie(sf::Vector2f(100, 100));
     HUD hud;
     sf::Clock clock;
     std::vector<Bullet> bullets;
+    std::vector<std::unique_ptr<Zombie>> zombies;
+    zombies.push_back(std::make_unique<Zombie>(sf::Vector2f(900, 200)));
     float fireDelay = 0.6f;
     float fireTimer = 0.f;
     sf::CircleShape dot(4.f);
@@ -38,11 +40,14 @@ int main()
 
         sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
-        if (zombie.isAlive())
+        for (int i = 0; i < zombies.size(); i++)
         {
-            zombie.setTarget(player.getPosition());
-            zombie.update(dt);
-            zombie.attack(player, dt);
+            if (zombies[i]->isAlive())
+            {
+                zombies[i]->setTarget(player.getPosition());
+                zombies[i]->update(dt);
+                zombies[i]->attack(player, dt);
+            }
         }
 
         hud.update(player.getHealth());
@@ -50,18 +55,23 @@ int main()
         sf::Vector2f direction = mousePos - player.getPosition();
         float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
         direction /= length;
-        sf::Vector2f toZombie = zombie.getPosition() - player.getPosition();
-        float along = toZombie.x * direction.x + toZombie.y * direction.y;
+
         float laserLen = 800.f;
         bool laserHit = false;
-        float sideSq = toZombie.x * toZombie.x + toZombie.y * toZombie.y - along * along;
-        if (zombie.isAlive() && along > 0 && sideSq <= 20.f * 20.f)
+        for (int i = 0; i < zombies.size(); i++)
         {
-            float hitDist = along - std::sqrt(20.f * 20.f - sideSq);
-            if (hitDist < laserLen)
+            sf::Vector2f toZombie = zombies[i]->getPosition() - player.getPosition();
+            float along = toZombie.x * direction.x + toZombie.y * direction.y;
+
+            float sideSq = toZombie.x * toZombie.x + toZombie.y * toZombie.y - along * along;
+            if (zombies[i]->isAlive() && along > 0 && sideSq <= 20.f * 20.f)
             {
-                laserLen = hitDist;
-                laserHit = true;
+                float hitDist = along - std::sqrt(20.f * 20.f - sideSq);
+                if (hitDist < laserLen)
+                {
+                    laserLen = hitDist;
+                    laserHit = true;
+                }
             }
         }
         dot.setPosition(player.getPosition() + direction * laserLen);
@@ -78,22 +88,31 @@ int main()
 
         for (int i = 0; i < bullets.size(); i++)
         {
-            bullets[i].update(dt);
-            sf::Vector2f diff = bullets[i].getPosition() - zombie.getPosition();
-            float dist = std::sqrt(diff.x * diff.x + diff.y * diff.y);
-            if (zombie.isAlive() && dist <= 25)
+            for (int j = 0; j < zombies.size(); j++)
             {
-                zombie.takeDamage(25.f);
-                bullets.erase(bullets.begin() + i);
-                i--;
+                bullets[i].update(dt);
+                sf::Vector2f diff = bullets[i].getPosition() - zombies[j]->getPosition();
+                float dist = std::sqrt(diff.x * diff.x + diff.y * diff.y);
+                if (zombies[j]->isAlive() && dist <= 25)
+                {
+                    zombies[j]->takeDamage(25.f);
+                    bullets.erase(bullets.begin() + i);
+                    i--;
+                    break;
+                }
             }
         }
 
         window.clear(sf::Color::Black);
 
         player.draw(window);
-        if (zombie.isAlive())
-            zombie.draw(window);
+
+        for (int i = 0; i < zombies.size(); i++)
+        {
+            if (zombies[i]->isAlive())
+                zombies[i]->draw(window);
+        }
+
         hud.draw(window);
         window.draw(laser, 2, sf::Lines);
 
