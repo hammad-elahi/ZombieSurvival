@@ -33,5 +33,23 @@ First real OOP work.
 
 **Concepts:** passing a base class by reference (`Character&`), a timer built from `dt`, `RectangleShape`, the draw order of shapes, a class that only draws things (HUD).
 
+## Day 4 (Fri, Dec 11): about 3 hours 
+- Added walls so the player can't leave the 1280x720 window (clamping the position)
+- Mouse position through `mapPixelToCoords`, so aiming still works when the window is maximized
+- Made a red laser line from the player toward the mouse, always the same length (subtract positions, measure the length, divide to get a 1-long arrow, multiply by 800)
+- Wrote the `Bullet` class (shape, direction, speed 1500) and `Player::wantsToShoot()` for the left mouse button
+- Shooting works now: fire cooldown timer, bullets stored in a `std::vector<Bullet>`
+
+## Day 5 (Sun, Dec 13): about 2 hours
+- Added `getPosition()` to `Bullet` and `Zombie`
+- Bullets now hit the zombie (distance between centers <= 25, which is the bullet radius plus the zombie radius), take 25 health, and get erased with `i--`
+- A dead zombie now disappears, stops chasing and attacking, and stops eating bullets (all three use `isAlive()`)
+- Bugs I hit: the ghost zombie still hurting me, the "hungry" dead zombie swallowing bullets, a typo (`+` instead of `*`) that broke the zombie's vertical chase
+- The laser now stops at the zombie and shows a dot where it hits (dot product for "how far forward", Pythagoras for "how far off the line")
+- Player starts in the middle of the screen
+- Friend is looking for free assets (sprites, sounds, music) and keeping a list of licenses
+
+**Concepts:** projection (dot product), erasing from a vector inside a loop, `&&`, `Character&` passed by reference.
+
 ## Next
-Bullets: mouse aiming, a `Bullet` class, a `vector` of bullets.
+Many zombies in a vector with spawn timers, then waves.
