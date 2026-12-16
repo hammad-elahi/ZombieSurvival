@@ -89,6 +89,14 @@ int main()
         for (int i = 0; i < bullets.size(); i++)
         {
             bullets[i].update(dt);
+            sf::Vector2f b = bullets[i].getPosition();
+            if (b.x < 0 || b.x > 1280 || b.y < 0 || b.y > 720)
+            {
+                bullets.erase(bullets.begin() + i);
+                i--;
+                continue;
+            }
+
             for (int j = 0; j < zombies.size(); j++)
             {
                 sf::Vector2f diff = bullets[i].getPosition() - zombies[j]->getPosition();
@@ -120,7 +128,7 @@ int main()
         {
             bullets[i].draw(window);
         }
-
+        std::cout << bullets.size() << "\n";
         if (laserHit)
             window.draw(dot);
 
