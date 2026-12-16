@@ -88,9 +88,9 @@ int main()
 
         for (int i = 0; i < bullets.size(); i++)
         {
+            bullets[i].update(dt);
             for (int j = 0; j < zombies.size(); j++)
             {
-                bullets[i].update(dt);
                 sf::Vector2f diff = bullets[i].getPosition() - zombies[j]->getPosition();
                 float dist = std::sqrt(diff.x * diff.x + diff.y * diff.y);
                 if (zombies[j]->isAlive() && dist <= 25)

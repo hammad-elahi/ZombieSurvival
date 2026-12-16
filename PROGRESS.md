@@ -51,5 +51,14 @@ First real OOP work.
 
 **Concepts:** projection (dot product), erasing from a vector inside a loop, `&&`, `Character&` passed by reference.
 
+## Day 6 (Tue, Dec 15): about 2 hours
+- Planned the presentation split by files (who explains which classes)
+- Moved zombies into `std::vector<std::unique_ptr<Zombie>>` (why not a plain vector: slicing kills polymorphism)
+- Loops over the list: draw, update, attack
+- Bullets now check every zombie (nested loop: `i` for bullets, `j` for zombies, `break` after a hit)
+- The laser now stops at the nearest zombie in the list
+- Bugs I made: `for (int i = 0; zombies.size(); i++)` (missing `i <`), and mixing `i` and `j` in nested loops
+- Removed the old single zombie
+
 ## Next
-Many zombies in a vector with spawn timers, then waves.
+Spawn zombies from random corners on a timer, then Fast and Tank zombies.
