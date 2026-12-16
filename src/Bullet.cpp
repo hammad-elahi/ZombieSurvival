@@ -1,7 +1,7 @@
 #include "Bullet.h"
 
 Bullet::Bullet(sf::Vector2f startPosition, sf::Vector2f dir)
-    : direction(dir), speed(1500.f)
+    : direction(dir), speed(1800.f)
 {
     shape.setRadius(5.f);
     shape.setFillColor(sf::Color::Yellow);

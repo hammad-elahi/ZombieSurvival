@@ -3,6 +3,8 @@
 #include <math.h>
 #include <vector>
 #include <memory>
+#include <cstdlib>
+#include <ctime>
 #include "Player.h"
 #include "Zombie.h"
 #include "HUD.h"
@@ -18,12 +20,13 @@ int main()
     sf::Clock clock;
     std::vector<Bullet> bullets;
     std::vector<std::unique_ptr<Zombie>> zombies;
-    zombies.push_back(std::make_unique<Zombie>(sf::Vector2f(900, 200)));
-    float fireDelay = 0.6f;
+    float fireDelay = 0.3f;
     float fireTimer = 0.f;
     sf::CircleShape dot(4.f);
     dot.setOrigin(4.f, 4.f);
     dot.setFillColor(sf::Color::White);
+    int wave = 0;
+    std::srand(std::time(nullptr));
 
     while (window.isOpen())
     {
@@ -110,7 +113,53 @@ int main()
                 }
             }
         }
+        for (int i = 0; i < zombies.size(); i++)
+        {
+            if (!zombies[i]->isAlive())
+            {
+                zombies.erase(zombies.begin() + i);
+                i--;
+            }
+        }
 
+        if (zombies.size() == 0)
+        {
+            wave++;
+            std::cout << "wave " << wave << "\n";
+
+            int count = 5 + (wave - 1) * 2;
+
+            for (int i = 0; i < count; i++)
+            {
+                int side = rand() % 4;
+                float x = 0;
+                float y = 0;
+
+                if (side == 0)
+                {
+                    x = -30;
+                    y = rand() % 720;
+                }
+
+                if (side == 1)
+                {
+                    x = 1310;
+                    y = rand() % 720;
+                }
+                if (side == 2)
+                {
+                    x = rand() % 1280;
+                    y = -30;
+                }
+                if (side == 3)
+                {
+                    x = rand() % 1280;
+                    y = 750;
+                }
+
+                zombies.push_back(std::make_unique<Zombie>(sf::Vector2f(x, y)));
+            }
+        }
         window.clear(sf::Color::Black);
 
         player.draw(window);
@@ -128,7 +177,7 @@ int main()
         {
             bullets[i].draw(window);
         }
-        std::cout << bullets.size() << "\n";
+
         if (laserHit)
             window.draw(dot);
 

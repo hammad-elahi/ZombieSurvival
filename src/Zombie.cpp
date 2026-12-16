@@ -24,7 +24,7 @@ void Zombie::attack(Character &victim, float dt)
     }
 
     attackTimer += dt;
-    if (attackTimer >= 1.f)
+    if (attackTimer >= 0.7f)
     {
         victim.takeDamage(damage);
         attackTimer = 0.f;

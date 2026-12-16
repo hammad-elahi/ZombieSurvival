@@ -53,3 +53,8 @@ sf::Vector2f Player::getPosition() const
 {
     return shape.getPosition();
 }
+
+void Player::setPosition(sf::Vector2f pos)
+{
+    shape.setPosition(pos);
+}
