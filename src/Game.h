@@ -8,9 +8,17 @@
 #include "Bullet.h"
 #include "WaveManager.h"
 
+enum class GameState
+{
+    Menu,
+    Playing,
+    GameOver
+};
+
 class Game
 {
 private:
+    GameState state = GameState::Menu;
     sf::RenderWindow window;
     HUD hud;
     Player player;

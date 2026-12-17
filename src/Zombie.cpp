@@ -2,7 +2,7 @@
 #include <cmath>
 
 Zombie::Zombie(sf::Vector2f position)
-    : Character(150.f, 60.f), damage(10.f), attackTimer(0.f), touching(false)
+    : Character(50.f, 60.f), damage(10.f), attackTimer(0.f), touching(false)
 {
     shape.setRadius(20);
     shape.setOrigin(20, 20);
@@ -37,7 +37,7 @@ void Zombie::update(float dt)
     sf::Vector2f direction = target - pos;
     float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
 
-    touching = (length <= 55);
+    touching = (length <= 60);
 
     if (length > 55)
     {

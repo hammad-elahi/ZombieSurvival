@@ -27,6 +27,25 @@ void Game::run()
                 window.close();
         }
 
+        // menu screen: wait for space, then start playing
+        if (state == GameState::Menu)
+        {
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+                state = GameState::Playing;
+
+            window.clear(sf::Color::Black);
+            window.display();
+            continue;
+        }
+
+        // game over screen: nothing moves, wait for the restart key
+        if (state == GameState::GameOver)
+        {
+            window.clear(sf::Color::Black);
+            window.display();
+            continue;
+        }
+
         // move the player (WASD)
         player.update(dt);
 
@@ -42,8 +61,8 @@ void Game::run()
                 zombies[i]->update(dt);
                 zombies[i]->attack(player, dt);
 
-                // don't let the player walk through this zombie
-                player.pushOutOf(zombies[i]->getPosition(), 20.f);
+                // zombie backs off if it overlaps the player, the player stays put
+                zombies[i]->pushAwayFrom(player.getPosition(), 55.f);
             }
         }
 
@@ -59,6 +78,10 @@ void Game::run()
 
         // keep the health bar in sync with the player's health
         hud.update(player.getHealth());
+
+        // player died, so switch to the game over screen
+        if (player.getHealth() <= 0)
+            state = GameState::GameOver;
 
         // aim: arrow from player to mouse, length 1
         sf::Vector2f direction = mousePos - player.getPosition();
