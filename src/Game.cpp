@@ -38,9 +38,19 @@ void Game::run()
             continue;
         }
 
-        // game over screen: nothing moves, wait for the restart key
+        // game over screen: press R to play again
         if (state == GameState::GameOver)
         {
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+            {
+                player = Player();
+                zombies.clear();
+                bullets.clear();
+                waveManager = WaveManager();
+                fireTimer = 0.f;
+                state = GameState::Playing;
+            }
+
             window.clear(sf::Color::Black);
             window.display();
             continue;
