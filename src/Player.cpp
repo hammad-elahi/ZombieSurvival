@@ -1,4 +1,5 @@
 #include "Player.h"
+#include <cmath>
 
 Player::Player() : Character(100.f, 200.f)
 {
@@ -57,4 +58,18 @@ sf::Vector2f Player::getPosition() const
 void Player::setPosition(sf::Vector2f pos)
 {
     shape.setPosition(pos);
+}
+
+void Player::pushOutOf(sf::Vector2f otherPos, float otherRadius)
+{
+    // arrow from the other circle to me, and how long it is
+    sf::Vector2f diff = shape.getPosition() - otherPos;
+    float dist = std::sqrt(diff.x * diff.x + diff.y * diff.y);
+
+    // touching distance: my radius + their radius
+    float minDist = shape.getRadius() + otherRadius;
+
+    // overlapping, so slide back until we just touch (dist > 0 avoids dividing by zero)
+    if (dist < minDist && dist > 0.f)
+        shape.move(diff / dist * (minDist - dist));
 }

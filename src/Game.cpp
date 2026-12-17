@@ -41,6 +41,19 @@ void Game::run()
                 zombies[i]->setTarget(player.getPosition());
                 zombies[i]->update(dt);
                 zombies[i]->attack(player, dt);
+
+                // don't let the player walk through this zombie
+                player.pushOutOf(zombies[i]->getPosition(), 20.f);
+            }
+        }
+
+        // zombies push each other apart so they don't stack (2 x radius 20 = 40)
+        for (int i = 0; i < zombies.size(); i++)
+        {
+            for (int j = 0; j < zombies.size(); j++)
+            {
+                if (i != j && zombies[i]->isAlive() && zombies[j]->isAlive())
+                    zombies[i]->pushAwayFrom(zombies[j]->getPosition(), 40.f);
             }
         }
 

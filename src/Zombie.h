@@ -17,4 +17,5 @@ public:
     void update(float dt) override;
     void draw(sf::RenderWindow &window) override;
     sf::Vector2f getPosition() const;
+    void pushAwayFrom(sf::Vector2f otherPos, float minDist);
 };

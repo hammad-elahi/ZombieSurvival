@@ -55,3 +55,14 @@ sf::Vector2f Zombie::getPosition() const
 {
     return shape.getPosition();
 }
+
+void Zombie::pushAwayFrom(sf::Vector2f otherPos, float minDist)
+{
+    // arrow from the other zombie to me, and how long it is
+    sf::Vector2f diff = shape.getPosition() - otherPos;
+    float dist = std::sqrt(diff.x * diff.x + diff.y * diff.y);
+
+    // overlapping, so I move back half the overlap (dist > 0 avoids dividing by zero)
+    if (dist < minDist && dist > 0.f)
+        shape.move(diff / dist * ((minDist - dist) / 2.f));
+}
