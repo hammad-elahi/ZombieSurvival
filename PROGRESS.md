@@ -60,5 +60,18 @@ First real OOP work.
 - Bugs I made: `for (int i = 0; zombies.size(); i++)` (missing `i <`), and mixing `i` and `j` in nested loops
 - Removed the old single zombie
 
+## Day 7 (Wed, Dec 16): about 3.5 hours
+- Bullets that leave the screen get erased, and dead zombies get erased from the list
+- Waves: when no zombies are left, the next wave spawns, with zombies coming from random sides outside the window
+- Moved the game loop out of `main` into a `Game` class
+
+## Day 8 (Thu, Dec 17): about 2 hours
+- Finished `Game` (`main` is just `Game game; game.run();`) and made a `WaveManager` class for spawning
+- Zombie vs zombie and zombie vs player collision (the zombie backs off, so the player never gets dragged)
+- Fixed zombies not attacking: the `touching` distance was too tight
+- Game states: Menu, Playing, GameOver (space starts, R restarts)
+
+**Concepts:** composition (`Game` has everything), `enum class`, circle collision, `rand()` and `srand()`, erasing from a vector inside a loop.
+
 ## Next
-Spawn zombies from random corners on a timer, then Fast and Tank zombies.
+Menu and game over screens, the overloaded `Zombie` constructor, then Fast and Tank zombies.
